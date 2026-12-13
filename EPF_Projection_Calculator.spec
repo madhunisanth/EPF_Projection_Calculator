@@ -1,14 +1,14 @@
 # -*- mode: python ; coding: utf-8 -*-
 # PyInstaller spec for EPF Projection Calculator.
 #
-# Build:   pyinstaller epf_calculator.spec
+# Build:   pyinstaller EPF_Projection_Calculator.spec
 # Output:  dist/EPF_Projection_Calculator.exe  (single file, no console window)
 
 a = Analysis(
     ['EPF_Projection_Calculator.py'],
     pathex=[],
     binaries=[],
-    datas=[('VERSION', '.')],   # bundled so the app can read its version at runtime
+    datas=[('VERSION', '.'), ('app.ico', '.')],   # bundled files
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
@@ -37,5 +37,5 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon=None,                  # set to 'app.ico' to use your own icon
+    icon='app.ico',                # exe file icon
 )
