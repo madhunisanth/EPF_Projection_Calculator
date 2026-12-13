@@ -1,6 +1,7 @@
 """EPF projection calculator with a colorful Tkinter layout and live updates."""
 
 import math
+import os
 import sys
 import tkinter as tk
 from tkinter import font as tkfont
@@ -189,6 +190,12 @@ class WindowsMonitorFit:
         self.root.after_cancel(self.job)
 
 
+def resource_path(name):
+    """Find a bundled file both in normal runs and inside the PyInstaller exe."""
+    base = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+    return os.path.join(base, name)
+
+
 class EPFProjectionApp:
     REFRESH_DELAY_MS = 300
 
@@ -197,7 +204,7 @@ class EPFProjectionApp:
         self.refresh_job = None
         self.has_results = False
         self.root.title("EPF Projection Calculator")
-        self.hide_window_icon()
+        self.set_window_icon()
         width = min(1450, max(640, self.root.winfo_screenwidth() - 70))
         height = min(850, max(480, self.root.winfo_screenheight() - 100))
         self.root.geometry(f"{width}x{height}")
@@ -222,13 +229,14 @@ class EPFProjectionApp:
         self.run_projection()
         self.monitor_fit = WindowsMonitorFit(root) if sys.platform == "win32" else None
 
-    def hide_window_icon(self):
-        """Replace the default Tk feather icon with a fully transparent one."""
+    def set_window_icon(self):
+        """Show app.ico in the title bar and taskbar instead of the Tk feather."""
         try:
+            self.root.iconbitmap(default=resource_path("app.ico"))
+        except tk.TclError:
+            # Icon missing or unsupported: fall back to a blank icon, not the feather.
             self.blank_icons = [tk.PhotoImage(width=size, height=size) for size in (16, 32)]
             self.root.iconphoto(True, *self.blank_icons)
-        except tk.TclError:
-            pass
 
     def build_banner(self, parent):
         banner = tk.Frame(parent, bg=PRIMARY)
