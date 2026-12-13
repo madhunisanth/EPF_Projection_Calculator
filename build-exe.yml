@@ -2,10 +2,10 @@ name: Build EXE
 
 on:
   push:
-    branches: [master]
+    branches: [main]
     tags: ["v*"]          # e.g. push tag v1.0.0 to publish a release
   pull_request:
-    branches: [master]
+    branches: [main]
   workflow_dispatch:      # run manually from the Actions tab
 
 permissions:
@@ -33,7 +33,7 @@ jobs:
         run: echo "value=$(tr -d '[:space:]' < VERSION)" >> "$GITHUB_OUTPUT"
 
       - name: Build exe
-        run: pyinstaller epf_calculator.spec
+        run: pyinstaller EPF_Projection_Calculator.spec
 
       - name: Upload exe artifact
         uses: actions/upload-artifact@v4
